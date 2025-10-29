@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Unfollower Helper",
+  "version": "1.0",
+  "description": "Helps manage and unfollow Instagram accounts that don't follow you back.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

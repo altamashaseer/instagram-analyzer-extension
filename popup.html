@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instagram Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Instagram Analyzer</h1>
+  <div class="upload-section">
+    <div class="file-input">
+      <label for="followers-file">Followers (<code>followers_1.json</code>)</label>
+      <input type="file" id="followers-file" accept=".json">
+    </div>
+    <div class="file-input">
+      <label for="following-file">Following (<code>following.json</code>)</label>
+      <input type="file" id="following-file" accept=".json">
+    </div>
+  </div>
+  <button id="compare-button">Compare</button>
+  <p id="error-message"></p>
+
+  <div id="results-section" style="display: none;">
+    <hr>
+    <div id="cleanup-controls" style="display: none;">
+      <h3>Cleanup Progress</h3>
+      <p>Processing: <strong id="current-user"></strong></p>
+      <button id="next-button">Next User</button>
+    </div>
+    <h2>Don't Follow You Back (<span id="not-following-back-count">0</span>)</h2>
+    <div id="not-following-back-list" class="user-list"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
