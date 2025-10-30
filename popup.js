@@ -69,18 +69,22 @@ compareButton.addEventListener('click', () => {
     listElement.insertAdjacentElement('beforebegin', startButton);
 
     startButton.addEventListener('click', () => {
-      chrome.runtime.sendMessage({
-        action: 'startCleanup',
-        users: notFollowingBack
+      // Find the current tab to run the cleanup on
+      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        if (tabs[0]) {
+          chrome.runtime.sendMessage({
+            action: 'startCleanup',
+            users: notFollowingBack,
+            tabId: tabs[0].id
+          });
+          document.getElementById('cleanup-controls').style.display = 'block';
+          startButton.style.display = 'none'; // Hide after starting
+        } else {
+          errorElement.textContent = "Could not find an active tab to start cleanup.";
+        }
       });
-      document.getElementById('cleanup-controls').style.display = 'block';
-      startButton.style.display = 'none'; // Hide after starting
     });
   }
-});
-
-document.getElementById('next-button').addEventListener('click', () => {
-  chrome.runtime.sendMessage({ action: 'nextUser' });
 });
 
 // Listen for updates from the background script
@@ -88,9 +92,19 @@ chrome.runtime.onMessage.addListener((message) => {
   if (message.action === 'updateCurrentUser') {
     document.getElementById('current-user').textContent = message.user || 'N/A';
   }
+  if (message.action === 'updateActiveUnfollowers') {
+    const listElement = document.getElementById('active-unfollowers-list');
+    const countElement = document.getElementById('active-unfollowers-count');
+    listElement.innerHTML = '';
+    message.users.forEach(user => {
+      const item = document.createElement('div');
+      item.textContent = user;
+      listElement.appendChild(item);
+    });
+    countElement.textContent = message.users.length;
+  }
   if (message.action === 'cleanupFinished') {
     document.getElementById('cleanup-controls').style.display = 'none';
     alert('Cleanup process finished!');
   }
 });
-

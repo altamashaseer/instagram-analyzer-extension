@@ -23,9 +23,12 @@
     <hr>
     <div id="cleanup-controls" style="display: none;">
       <h3>Cleanup Progress</h3>
-      <p>Processing: <strong id="current-user"></strong></p>
-      <button id="next-button">Next User</button>
+      <p>Automatically processing: <strong id="current-user"></strong></p>
+      <!-- The "Next User" button is removed as the process is now automatic -->
     </div>
+    <h2>Active Unfollowers (<span id="active-unfollowers-count">0</span>)</h2>
+    <p class="small-text">These profiles exist and can be unfollowed.</p>
+    <div id="active-unfollowers-list" class="user-list"></div>
     <h2>Don't Follow You Back (<span id="not-following-back-count">0</span>)</h2>
     <div id="not-following-back-list" class="user-list"></div>
   </div>

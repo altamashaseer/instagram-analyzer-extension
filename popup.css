@@ -69,3 +69,8 @@ button:hover {
   margin: 15px 0;
   border-radius: 6px;
 }
+
+.small-text {
+  font-size: 0.8rem;
+  color: #65676b;
+}
