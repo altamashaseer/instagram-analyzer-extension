@@ -16,3 +16,14 @@ const observer = new MutationObserver((mutations, obs) => {
 });
 
 observer.observe(document.body, { childList: true, subtree: true });
+
+// Listen for log messages forwarded from background service worker to display in browser page console
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.action === 'logToConsole') {
+    if (message.data !== undefined) {
+      console.log(`[Instagram Analyzer] ${message.text}`, message.data);
+    } else {
+      console.log(`[Instagram Analyzer] ${message.text}`);
+    }
+  }
+});
